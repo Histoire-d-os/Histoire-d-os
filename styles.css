@@ -5222,3 +5222,30 @@ h3 {
   background: #f1e4dd;
   color: #5f2d20;
 }
+
+/* Navigation on compact and rotated screens, including at 200% zoom. */
+@media screen and (max-width: 1180px) {
+  .site-header.is-open .site-nav {
+    max-height: calc(100dvh - 100px - env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-bottom: max(12px,env(safe-area-inset-bottom));
+  }
+  .site-header .site-nav a, .site-header .language-switcher a, .site-header .nav-toggle {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .site-header .language-switcher a {min-width: 34px}
+  .site-header .site-nav a {justify-content: flex-start}
+  .entry-card h3 {overflow-wrap:anywhere}
+}
+@media screen and (max-width:760px){
+  .site-header:has(.translated-header-actions){flex-wrap:wrap;gap:4px;padding:8px 14px}
+  .site-header .translated-header-actions{width:100%;flex-wrap:nowrap;gap:4px}
+  .site-header .language-switcher{gap:3px}
+}
+@media screen and (max-width:1180px){
+  .site-header.is-open .site-nav{top:var(--menu-y,68px);max-height:calc(100dvh - var(--menu-y,68px) - 8px);z-index:20}
+}

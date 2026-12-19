@@ -925,3 +925,20 @@ glossarySearch?.addEventListener("input", () => {
 });
 
 if (year) year.textContent = new Date().getFullYear();
+
+// Closing the menu must also release the page scroll lock after rotation.
+if (header && navToggle) {
+  const dismissOutside = event => {
+    if (header.classList.contains("is-open") && !header.contains(event.target)) closeNavigation();
+  };
+  document.addEventListener("pointerdown", dismissOutside);
+  document.addEventListener("focusin", dismissOutside);
+  window.addEventListener("resize", () => {
+    if (header.classList.contains("is-open") && !navToggle.getClientRects().length) closeNavigation();
+  });
+}
+if (header && navToggle) {
+  const placeMenu = () => header.style.setProperty("--menu-y", Math.ceil(header.getBoundingClientRect().bottom) + "px");
+  navToggle.addEventListener("click", placeMenu);
+  if ("ResizeObserver" in window) new ResizeObserver(placeMenu).observe(header);
+}
